@@ -1,0 +1,92 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin: 0;
+}
+
+.bg-negro {
+    background-color: black;
+}
+
+.bg-azul {
+    background-color:rgb(95, 7, 238);
+}
+
+.texto-azul {
+    color: rgb(95, 7, 238);
+}
+
+.navegacion-principal a {
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.navegacion-principal a:hover {
+    color:rgb(95, 7, 238) !important;
+}
+
+aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.imagen-logo img {
+    width: 60px;
+    height: 50px;
+}
+
+.imagen-logo {
+    margin: 0;
+    padding: 0;
+}
+
+.text-violeta {
+    color: rgb(95, 7, 238);
+}
+
+.activo {
+    color: rgb(95, 7, 238);
+}
+
+.bg-fondo {
+    background-color: rgb(15, 15, 19);
+}
+
+.border-aside {
+    border-right: 1px solid rgba(177, 175, 175, 0.15) !important;
+}
+.border-inferior {
+    border-bottom: 1px solid rgba(177, 175, 175, 0.4) !important; 
+}
+
+.text-span {
+    color: whitesmoke;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(172, 168, 168);
+    background: transparent;
+    border-radius: 4px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #4f6cff;
+}
+
+.text-Categoria {
+color: rgb(102, 44, 2);
+}
+
+h2,
+h3 {
+    font-family: 'Arial', Helvetica, sans-serif;
+}
