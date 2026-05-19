@@ -281,62 +281,64 @@
 
             <div class="modal-dialog modal-dialog-centered">
 
-            <div class="modal-content bg-lila text-dark">
+            <div class="modal-content modal-fondo texto">
                 <div class="modal-header">
-                <h5 class="modal-title fw-bold">Nuevo Tarea</h5>
+                <h5 class="modal-title fw-bold text-center">NUEVA TAREA</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
-                <form id="formHabito" class="needs-validation" novalidate>
+                <form id="formTarea" class="needs-validation" novalidate>
                     <div class="mb-3">
-                    <label for="nombre" class="form-label">Nombre</label>
-                    <input type="text" id="nombre" class="form-control" placeholder="Ej. Meditar" required pattern="^[a-zA-Z\\s]+$">
+                    <label for="nombre" class="form-label">Nombre de la Tarea:</label>
+                    <input type="text" id="nombre" class="form-control" placeholder="Ej. Estudiar" required pattern="^[a-zA-Z\\s]+$">
                     </div>
 
                     <div class="mb-3">
-                    <label for="frecuencia" class="form-label">Frecuencia</label>
-                    <select id="frecuencia" class="form-select" required>
+                    <label for="categoria" class="form-label">Categoria:</label>
+                    <select id="categoria" class="form-select" required>
                         <option value="">-- Selecciona --</option>
-                        <option value="diario">Diario</option>
-                        <option value="semanal">Semanal</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="estudio">Estudio</option>
+                        <option value="personal">Personal</option>
+
                     </select>
                     </div>
 
-                    <div id="diaSemanaContainer" class="mb-3">
-                    <label for="diaSemana" class="form-label">Día de la semana (Seleccionar p/habito semanal)</label>
-                    <select id="diaSemana" class="form-select">
-                        <option value="">-- Selecciona un día --</option>
-                        <option value="1">Lunes</option>
-                        <option value="2">Martes</option>
-                        <option value="3">Miércoles</option>
-                        <option value="4">Jueves</option>
-                        <option value="5">Viernes</option>
-                        <option value="6">Sábado</option>
-                        <option value="0">Domingo</option>
+                    <div class="mb-3">
+                    <label for="prioridad" class="form-label">Prioridad:</label>
+                    <select id="prioridad" class="form-select" required>
+                        <option value="">-- Selecciona --</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
                     </select>
                     </div>
 
-                    <div class="row g-2">
-                    <div class="col-6">
-                        <label for="color" class="form-label">Color</label>
-                        <input type="color" id="color" class="form-control form-control-color" value="#0d6efd">
-                    </div>
-
-                    <div class="col-6">
-                        <label for="icono" class="form-label">Ícono</label>
-                        <input type="text" id="icono" class="form-control" placeholder="Ej: 💪">
-                    </div>
+                    <div class="mb-3">
+                        <label for="fechaTarea" class="form-label"> Fecha:</label>
+                        <input 
+                            type="date" 
+                            class="form-control" 
+                            id="fechaTarea"
+                            name="fechaTarea"
+                        >
                     </div>
 
                     <div class="text-center mt-4">
-                    <button type="submit" class="btn btn-success w-100">Guardar</button>
+                    <button type="submit" class="btn bg-azul w-100 text-white fw-bold">Guardar</button>
                     </div>
                 </form>
                 </div>
             </div>
             </div>
         </div>
+
+    <footer>
+        <div class="derechos fs-6 bg text-center">
+            <p>© 2026 GESTOR DE TAREAS COLABORATIVO - Todos los derechos reservados</p>
+        </div>
+    </footer>
 
 
     

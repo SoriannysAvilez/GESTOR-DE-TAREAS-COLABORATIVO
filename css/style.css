@@ -90,3 +90,16 @@ h2,
 h3 {
     font-family: 'Arial', Helvetica, sans-serif;
 }
+
+.derechos {
+   color:  rgb(95, 7, 238);
+   font-family: 'Arial', Helvetica, sans-serif;
+}
+
+.modal-fondo {
+    background:rgb(155, 155, 156)
+}
+
+.texto {
+    color: black;
+}
