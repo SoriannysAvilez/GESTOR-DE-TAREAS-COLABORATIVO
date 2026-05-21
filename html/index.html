@@ -11,335 +11,367 @@
 
 <body class="bg-negro m-0 p-0">
 
-    <header class="d-flex align-items-center justify-content-between p-1 mx-3">
+    
+    <div id="login" class="contenedor-login">
 
-        <!-- IZQUIERDA -->
-        <div class="d-flex align-items-center gap-2 mt-1">
+        <h2 class="text-center text-white mb-4">
+            INICIAR SESIÓN
+        </h2>
 
-            <div class="imagen-logo">
-                <img
-                src="https://cdn-icons-png.flaticon.com/512/5058/5058451.png"
-                alt="Imagen del logo">
+        <input type="text" id="usuario" class="form-control mb-3" placeholder="Usuario">
+
+        <input type="password" id="password" class="form-control mb-3" placeholder="Contraseña">
+
+        <button class="btn bg-azul text-white w-100" onclick="iniciarSesion()">
+            Ingresar
+        </button>
+
+        <p id="mensajeError" class="text-danger mt-3 text-center"></p>
+
+    </div>
+
+
+    <div id="app">
+
+        <header class="d-flex align-items-center justify-content-between p-1 mx-3">
+
+            <!-- IZQUIERDA -->
+            <div class="d-flex align-items-center gap-2 mt-1">
+
+                <div class="imagen-logo">
+                    <img
+                    src="https://cdn-icons-png.flaticon.com/512/5058/5058451.png"
+                    alt="Imagen del logo">
+                </div>
+
+                <div>
+                    <h1 class="text-light mb-0 fs-4 mt-1">
+                        GESTOR DE TAREAS
+                    </h1>
+
+                    <span class="text-violeta">
+                        COLABORATIVO
+                    </span>
+                </div>
+
             </div>
 
-            <div>
-                <h1 class="text-light mb-0 fs-4 mt-1">
-                    GESTOR DE TAREAS
-                </h1>
 
-                <span class="text-violeta">
-                    COLABORATIVO
-                </span>
+            <!-- CENTRO -->
+            <nav class="navegacion-principal d-flex gap-3 fs-5">
+
+                <a href="#"
+                class="nav-link nav-seccion text-white activo"
+                data-bs-target="#seccionesCarousel"
+                data-bs-slide-to="0">
+
+                    TAREAS
+
+                </a>
+
+                <a href="#"
+                class="nav-link nav-seccion text-white"
+                data-bs-target="#seccionesCarousel"
+                data-bs-slide-to="1">
+
+                    PLANEADO
+
+                </a>
+
+                <a href="#"
+                class="nav-link nav-seccion text-white"
+                data-bs-target="#seccionesCarousel"
+                data-bs-slide-to="2">
+
+                    PROGRESO
+
+                </a>
+
+            </nav>
+
+
+            <!-- DERECHA -->
+            <div class="usuario text-white d-flex align-items-center gap-2">
+
+                <button 
+                class="btn text-white dropdown-toggle d-flex align-items-center gap-2"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+                    <span class="bi bi-person-circle fs-4 text-violeta"></span>
+                    USUARIO
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item text-danger" href="#" onclick="cerrarSesion()">
+                            <span class="bi bi-box-arrow-right"></span> Cerrar sesión
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-        </div>
+        </header>
+    
+        <main class="container-fluid p-0">
+
+            <div class="row g-0 bg-fondo mx-4 my-2 rounded-4 overflow-hidden mt-3">
+
+                <!-- ASIDE FILTROS -->
+                <aside id="filtros" class="col-3 bg-fondo text-white p-3 position-sticky top-0 vh-100 border-end border-aside mt-2 align-items-center gap-3">
+
+                    <h5 class="text-violeta fs-5  text-center">FILTRAR POR CATEGORIA</h5>
+
+                        <label class="categoria-item d-block mx-3 mt-2">
+                            <input type="checkbox" value="Trabajo">
+                            <span class="bi bi-briefcase-fill fs-6 text-Categoria"></span>
+                            <span>Trabajo</span>
+                        </label>
+
+                        <label class="categoria-item d-block mx-3 mt-2">
+                            <input type="checkbox" value="Estudio">
+                            <span class="bi bi-book-fill text-primary fs-6"></span>
+                            <span>Estudio</span>
+                        </label>
+
+                        <label class="categoria-item d-block mb-4 mx-3 mt-2">
+                            <input type="checkbox" value="Personal">
+                            <span class="bi bi-person-fill text-secondary fs-6"></span>
+                            <span>Personal</span>
+                        </label>
+
+                    <h5 class="text-violeta  text-center">FILTRAR POR ESTADO</h5>
+
+                        <label class="estado-item d-block mx-3 mt-2">
+                            <input type="checkbox" value="Pendiente">
+                            <span class="bi bi-record-fill text-danger fs-6"></span>
+                            <span>Pendiente</span>
+                        </label>
+
+                        <label class="estado-item d-block mx-3 mt-2">
+                            <input type="checkbox" value="En progreso">
+                            <span class="bi bi-record2 text-warning fs-6"></span>
+                            <span>En progreso</span>
+                        </label>
+
+                        <label class="estado-item d-block mx-3 mt-2">
+                            <input type="checkbox" value="Completada">
+                            <span class="bi bi-check-circle-fill text-success fs-6"></span>
+                            <span>Completada</span>
+                        </label>
+
+                </aside>
 
 
-        <!-- CENTRO -->
-        <nav class="navegacion-principal d-flex gap-3 fs-5">
+                <!-- CONTENIDO PRINCIPAL -->
+                <div class="col-9">
 
-            <a href="#" class="nav-link text-white" data-bs-target="#seccionesCarousel" data-bs-slide-to="0">
-                TAREAS
-            </a>
+                    <div id="seccionesCarousel" class="carousel slide" data-bs-ride="false">
 
-            <a href="#" class="nav-link text-white" data-bs-target="#seccionesCarousel" data-bs-slide-to="1">
-                PLANEADO
-            </a>
+                        <div class="carousel-inner">
 
-            <a href="#" class="nav-link text-white" data-bs-target="#seccionesCarousel" data-bs-slide-to="2">
-                PROGRESO
-            </a>
+                            
+                            <div class="carousel-item active">
 
-        </nav>
-
-
-        <!-- DERECHA -->
-        <div class="usuario text-white d-flex align-items-center gap-2">
-
-            <button 
-            class="btn text-white dropdown-toggle d-flex align-items-center gap-2"
-            type="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false">
-                <span class="bi bi-person-circle fs-4 text-violeta"></span>
-                Usuario
-            </button>
-
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                    <a class="dropdown-item text-danger" href="#">
-                        <span class="bi bi-box-arrow-right"></span> Cerrar sesión
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-    </header>
- 
-    <main class="container-fluid p-0">
-
-        <div class="row g-0 bg-fondo mx-4 my-2 rounded-4 overflow-hidden mt-3">
-
-            <!-- ASIDE FILTROS -->
-            <aside id="filtros" class="col-3 bg-fondo text-white p-3 position-sticky top-0 vh-100 border-end border-aside mt-2 align-items-center gap-3">
-
-                <h5 class="text-violeta fs-5  text-center">FILTRAR POR CATEGORIA</h5>
-
-                    <label class="categoria-item d-block mx-3 mt-2">
-                        <input type="checkbox" value="Trabajo">
-                        <span class="bi bi-briefcase-fill fs-6 text-Categoria"></span>
-                        <span>Trabajo</span>
-                    </label>
-
-                    <label class="categoria-item d-block mx-3 mt-2">
-                        <input type="checkbox" value="Estudio">
-                        <span class="bi bi-book-fill text-primary fs-6"></span>
-                        <span>Estudio</span>
-                    </label>
-
-                    <label class="categoria-item d-block mb-4 mx-3 mt-2">
-                        <input type="checkbox" value="Personal">
-                        <span class="bi bi-person-fill text-secondary fs-6"></span>
-                        <span>Personal</span>
-                    </label>
-
-                <h5 class="text-violeta  text-center">FILTRAR POR ESTADO</h5>
-
-                    <label class="estado-item d-block mx-3 mt-2">
-                        <input type="checkbox" value="Pendiente">
-                        <span class="bi bi-record-fill text-danger fs-6"></span>
-                        <span>Pendiente</span>
-                    </label>
-
-                    <label class="estado-item d-block mx-3 mt-2">
-                        <input type="checkbox" value="En progreso">
-                        <span class="bi bi-record2 text-warning fs-6"></span>
-                        <span>En progreso</span>
-                    </label>
-
-                    <label class="estado-item d-block mx-3 mt-2">
-                        <input type="checkbox" value="Completada">
-                        <span class="bi bi-check-circle-fill text-success fs-6"></span>
-                        <span>Completada</span>
-                    </label>
-
-            </aside>
-
-
-            <!-- CONTENIDO PRINCIPAL -->
-            <div class="col-9">
-
-                <div id="seccionesCarousel" class="carousel slide" data-bs-ride="false">
-
-                    <div class="carousel-inner">
-
-                        
-                        <div class="carousel-item active">
-
-                             <section id="tareas" class="container py-2 text-white">
-                                
-
-                                <!-- ENCABEZADO -->
-                                <div class="d-flex justify-content-between  mb-2 border-bottom border-inferior">
-
-                                    <span class="bi bi-journal-check fs-1 text-light"></span>
-                                    <h2 class="mb-0 fs-3 py-3"> TAREAS</h2>
-
-                                    <button
-                                    class="btn bi bi-plus-circle-fill  text-violeta rounded-circle fs-1"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#nuevaTareaModal">
-                                    </button>
-
-                                </div>
-
-                                <!-- CONTENEDOR TAREAS PERSONALES -->
-                                <div class="contenerdorTareasGeneral d-flex flex-column gap-5 p-3">
-
-                                    <div>
-                                        <div class="subtitulo-tarea d-flex gap-3 fs-4">
-                                            <span class="bi bi-person-fill text-violeta fs-4 mb-3"></span>
-                                            <h3 class="text-white fs-4 mb-2"> Tareas Personales</h3>
-                                        </div>
-                                        
-                                        <div id="listaTareasPersonales" class="row g-3">
-
-                                        </div>
-                                    </div>
+                                <section id="tareas" class="container py-2 text-white">
                                     
 
-                                    <!-- CONTENEDOR TAREAS DE EQUIPO -->
-                                    <div class="d-flex justify-content-between">
+                                    <!-- ENCABEZADO -->
+                                    <div class="d-flex justify-content-between  mb-2 border-bottom border-inferior">
+
+                                        <span class="bi bi-journal-check fs-1 text-light"></span>
+                                        <h2 class="mb-0 fs-3 py-3"> TAREAS</h2>
+
+                                        <button
+                                        class="btn bi bi-plus-circle-fill  text-violeta rounded-circle fs-1"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#nuevaTareaModal">
+                                        </button>
+
+                                    </div>
+
+                                    <!-- CONTENEDOR TAREAS PERSONALES -->
+                                    <div class="contenerdorTareasGeneral d-flex flex-column gap-5 p-3">
+
+                                        <div>
+                                            <div class="subtitulo-tarea d-flex gap-3 fs-4">
+                                                <span class="bi bi-person-fill text-violeta fs-4 mb-3"></span>
+                                                <h3 class="text-white fs-4 mb-2"> Tareas Personales</h3>
+                                            </div>
+                                            
+                                            <div id="listaTareasPersonales" class="row g-3">
+
+                                            </div>
+                                        </div>
                                         
-                                        <div class="subtitulo-tarea d-flex gap-3 fs-4">
-                                            <span class="bi bi-people-fill text-violeta fs-4 mb-3"></span>
-                                            <h3 class="text-white fs-4 mb-2"> Tareas de Equipo </h3>
-                                        </div>
-                                        
 
-                                        <div id="listaTareasEquipo" class="row g-3">
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-
-
-                        <!-- PLANEADO -->
-                        <div class="carousel-item">
-
-                           <section id="planeado" class="container py-4 text-light">
-
-                                <h2 class="text-center mb-4 fs-4"> CALENDARIO DE TAREAS</h2>
-
-                                <div class="d-flex justify-content-between align-itforems-center mb-3 flex-wrap">
-
-                                    <button id="prevMes" class="btn btn-sm mb-2 fs-3">◀</button>
-                                    <h4 id="tituloMes" class="mb-2 flex-grow-1 text-center text-light"></h4>
-                                    <button id="nextMes" class="btn btn-sm mb-2 fs-3">▶</button>
-
-                                </div>
-
-                                <div id="diasSemana" class="row row-cols-7 g-1 text-center fw-bold text-dark bg-light"></div>
-
-                                <div id="calendarioGrid" class="text-center text-dark p-2"></div>
-                            </section>
-                        </div>
-
-
-                        <!-- PROGRESO -->
-                        <div class="carousel-item">
-
-                            <section id="progreso" class="container py-2 text-white">
-
-                               <div class="tituloProceso position-relative d-flex align-items-center mb-4 py-3 border-bottom border-inferior">
-
-                                    <span class="bi bi-reception-4 text-light fs-4"></span>
-
-                                    <h2 class="position-absolute start-50 translate-middle-x fs-4 text-white mt-4 mb-4 py-4">
-                                        PROGRESO
-                                    </h2>
-
-                                </div>
-
-                              
-                                <div class="d-flex justify-content-between gap-3 w-100">
-
-                                    <div class="pendientes d-flex flex-column gap-3 p-3 border rounded w-100">
-                                        <div class="tareasPendientes d-flex justify-content-between align-items-center gap-4">
-                                            <div class="progresPendientes">
-                                                <h3 class="text-white fs-5 mb-1">PENDIENTES</h3>
-                                                <span class="text-white">0</span>
+                                        <!-- CONTENEDOR TAREAS DE EQUIPO -->
+                                        <div class="d-flex justify-content-between">
+                                            
+                                            <div class="subtitulo-tarea d-flex gap-3 fs-4">
+                                                <span class="bi bi-people-fill text-violeta fs-4 mb-3"></span>
+                                                <h3 class="text-white fs-4 mb-2"> Tareas de Equipo </h3>
                                             </div>
-                                            <span class="bi bi-hourglass fs-3 text-danger"></span>
-                                        </div>
-                                        <div id="barra-progreso-pendientes"></div>
-                                    </div>
+                                            
 
-                                    <div class="enProceso d-flex flex-column gap-3 p-3 border rounded w-100">
-                                        <div class="tareasEnProceso d-flex justify-content-between align-items-center gap-4">
-                                            <div class="progresEnProceso">
-                                                <h3 class="text-white fs-5 mb-1">EN PROCESO</h3>
-                                                <span class="text-white">0</span>
+                                            <div id="listaTareasEquipo" class="row g-3">
+
                                             </div>
-                                            <span class="bi bi-hourglass-split fs-3 text-warning"></span>
+
                                         </div>
-                                        <div id="barra-progreso-enProgreso"></div>
+                                    </div>
+                                </section>
+                            </div>
+
+
+                            <!-- PLANEADO -->
+                            <div class="carousel-item">
+
+                            <section id="planeado" class="container py-4 text-light">
+
+                                    <h2 class="text-center mb-4 fs-4"> CALENDARIO DE TAREAS</h2>
+
+                                    <div class="d-flex justify-content-between align-itforems-center mb-3 flex-wrap">
+
+                                        <button id="prevMes" class="btn btn-sm mb-2 fs-3">◀</button>
+                                        <h4 id="tituloMes" class="mb-2 flex-grow-1 text-center text-light"></h4>
+                                        <button id="nextMes" class="btn btn-sm mb-2 fs-3">▶</button>
+
                                     </div>
 
-                                    <div class="completadas d-flex flex-column gap-3 p-3 border rounded w-100">
-                                        <div class="tareasCompletadas d-flex justify-content-between align-items-center gap-4">
-                                            <div class="progresCompletadas">
-                                                <h3 class="text-white fs-5 mb-1">COMPLETADAS</h3> <span class="text-white">0</span>
-                                            </div>
-                                            <span class="bi bi-patch-check-fill fs-3 text-success"></span>
-                                        </div>
-                                        <div id="barra-progreso-completadas"></div>
-                                    </div>
+                                    <div id="diasSemana" class="row row-cols-7 g-1 text-center fw-bold text-dark bg-light"></div>
 
-                                </div>
+                                    <div id="calendarioGrid" class="text-center text-dark p-2"></div>
+                                </section>
+                            </div>
+
+
+                            <!-- PROGRESO -->
+                            <div class="carousel-item">
+
+                                <section id="progreso" class="container py-2 text-white">
+
+                                <div class="tituloProceso position-relative d-flex align-items-center mb-4 py-3 border-bottom border-inferior">
+
+                                        <span class="bi bi-reception-4 text-light fs-4"></span>
+
+                                        <h2 class="position-absolute start-50 translate-middle-x fs-4 text-white mt-4 mb-4 py-4">
+                                            PROGRESO
+                                        </h2>
+
+                                    </div>
 
                                 
+                                    <div class="d-flex justify-content-between gap-3 w-100">
 
+                                        <div class="pendientes d-flex flex-column gap-3 p-3 border rounded w-100">
+                                            <div class="tareasPendientes d-flex justify-content-between align-items-center gap-4">
+                                                <div class="progresPendientes">
+                                                    <h3 class="text-white fs-5 mb-1">PENDIENTES</h3>
+                                                    <span class="text-white">0</span>
+                                                </div>
+                                                <span class="bi bi-hourglass fs-3 text-danger"></span>
+                                            </div>
+                                            <div id="barra-progreso-pendientes"></div>
+                                        </div>
 
+                                        <div class="enProceso d-flex flex-column gap-3 p-3 border rounded w-100">
+                                            <div class="tareasEnProceso d-flex justify-content-between align-items-center gap-4">
+                                                <div class="progresEnProceso">
+                                                    <h3 class="text-white fs-5 mb-1">EN PROCESO</h3>
+                                                    <span class="text-white">0</span>
+                                                </div>
+                                                <span class="bi bi-hourglass-split fs-3 text-warning"></span>
+                                            </div>
+                                            <div id="barra-progreso-enProgreso"></div>
+                                        </div>
 
+                                        <div class="completadas d-flex flex-column gap-3 p-3 border rounded w-100">
+                                            <div class="tareasCompletadas d-flex justify-content-between align-items-center gap-4">
+                                                <div class="progresCompletadas">
+                                                    <h3 class="text-white fs-5 mb-1">COMPLETADAS</h3> <span class="text-white">0</span>
+                                                </div>
+                                                <span class="bi bi-patch-check-fill fs-3 text-success"></span>
+                                            </div>
+                                            <div id="barra-progreso-completadas"></div>
+                                        </div>
 
-                            </section>
+                                    </div>
+
+                                </section>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+            <!--MODAL NUEVA TAREA -->
+            <div class="modal fade" id="nuevaTareaModal" tabindex="-1">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content modal-fondo texto">
+                    <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-center">NUEVA TAREA</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                    <form id="formTarea" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre de la Tarea:</label>
+                        <input type="text" id="nombre" class="form-control" placeholder="Ej. Estudiar" required pattern="^[a-zA-Z\\s]+$">
                         </div>
 
+                        <div class="mb-3">
+                        <label for="categoria" class="form-label">Categoria:</label>
+                        <select id="categoria" class="form-select" required>
+                            <option value="">-- Selecciona --</option>
+                            <option value="trabajo">Trabajo</option>
+                            <option value="estudio">Estudio</option>
+                            <option value="personal">Personal</option>
+
+                        </select>
+                        </div>
+
+                        <div class="mb-3">
+                        <label for="prioridad" class="form-label">Prioridad:</label>
+                        <select id="prioridad" class="form-select" required>
+                            <option value="">-- Selecciona --</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fechaTarea" class="form-label"> Fecha:</label>
+                            <input 
+                                type="date" 
+                                class="form-control" 
+                                id="fechaTarea"
+                                name="fechaTarea"
+                            >
+                        </div>
+
+                        <div class="text-center mt-4">
+                        <button type="submit" class="btn bg-azul w-100 text-white fw-bold">Guardar</button>
+                        </div>
+                    </form>
                     </div>
                 </div>
-            </div>
-        </div>
-
-    </main>
-
-        <!--MODAL NUEVA TAREA -->
-        <div class="modal fade" id="nuevaTareaModal" tabindex="-1">
-
-            <div class="modal-dialog modal-dialog-centered">
-
-            <div class="modal-content modal-fondo texto">
-                <div class="modal-header">
-                <h5 class="modal-title fw-bold text-center">NUEVA TAREA</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                <form id="formTarea" class="needs-validation" novalidate>
-                    <div class="mb-3">
-                    <label for="nombre" class="form-label">Nombre de la Tarea:</label>
-                    <input type="text" id="nombre" class="form-control" placeholder="Ej. Estudiar" required pattern="^[a-zA-Z\\s]+$">
-                    </div>
-
-                    <div class="mb-3">
-                    <label for="categoria" class="form-label">Categoria:</label>
-                    <select id="categoria" class="form-select" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="trabajo">Trabajo</option>
-                        <option value="estudio">Estudio</option>
-                        <option value="personal">Personal</option>
-
-                    </select>
-                    </div>
-
-                    <div class="mb-3">
-                    <label for="prioridad" class="form-label">Prioridad:</label>
-                    <select id="prioridad" class="form-select" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="alta">Alta</option>
-                        <option value="media">Media</option>
-                        <option value="baja">Baja</option>
-                    </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="fechaTarea" class="form-label"> Fecha:</label>
-                        <input 
-                            type="date" 
-                            class="form-control" 
-                            id="fechaTarea"
-                            name="fechaTarea"
-                        >
-                    </div>
-
-                    <div class="text-center mt-4">
-                    <button type="submit" class="btn bg-azul w-100 text-white fw-bold">Guardar</button>
-                    </div>
-                </form>
                 </div>
             </div>
+
+        <footer>
+            <div class="derechos fs-6 bg text-center">
+                <p>© 2026 GESTOR DE TAREAS COLABORATIVO - Todos los derechos reservados</p>
             </div>
-        </div>
-
-    <footer>
-        <div class="derechos fs-6 bg text-center">
-            <p>© 2026 GESTOR DE TAREAS COLABORATIVO - Todos los derechos reservados</p>
-        </div>
-    </footer>
-
+        </footer>
+     </div>
 
     
     <script src="/js/script.js"></script>

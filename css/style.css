@@ -48,8 +48,33 @@ aside {
     color: rgb(95, 7, 238);
 }
 
-.activo {
-    color: rgb(95, 7, 238);
+.nav-seccion{
+    position: relative;
+    transition: .3s;
+}
+
+
+/* TEXTO ACTIVO */
+.nav-link.activo{
+    color: rgb(95, 7, 238) !important;
+}
+
+/* LINEA INFERIOR */
+.nav-link.activo::after{
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgb(95, 7, 238);
+
+    border-radius: 20px;
 }
 
 .bg-fondo {
@@ -102,4 +127,16 @@ h3 {
 
 .texto {
     color: black;
+}
+
+#app{
+    display: none;
+}
+
+.contenedor-login{
+    width: 350px;
+    margin: 120px auto;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 20px;
 }
