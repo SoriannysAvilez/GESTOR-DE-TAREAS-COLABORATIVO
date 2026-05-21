@@ -1,12 +1,14 @@
   const usuarios = [
 
-        {id: 1, usuario: "Soriannys Avilez", cargo: "Jefe de Proyectos", password: "12345"},
+        {id: 1, usuario: "Admin", cargo: "Jefe de Proyecto", password: "2468"},
+        
+        {id: 2, usuario: "Soriannys Avilez", cargo: "Programador A1", password: "12345"},
 
-        {id: 2, usuario: "Javier Pisfil", cargo: "Programador B1", password: "abc123"},
+        {id: 2, usuario: "Javier Pisfil", cargo: "Programador A2", password: "abc123"},
 
-        {id: 3, usuario: "Victor Herrera", cargo: "Programador B2", password: "clave789"},
+        {id: 3, usuario: "Victor Herrera", cargo: "Programador A3", password: "clave789"},
 
-        {id: 3, usuario: "Edmer Aguirre", cargo: "Programador B3", password: "clave123"}
+        {id: 3, usuario: "Edmer Aguirre", cargo: "Programador A4", password: "clave123"}
 
     ];
 
@@ -23,18 +25,15 @@ function iniciarSesion(){
         user.password === password
     );
 
-
     if(acceso){
 
-        // ocultar login
+    
         document.getElementById("login").style.display = "none";
 
-        // mostrar app
         document.getElementById("app").style.display = "block";
 
-        // mostrar nombre usuario
         document.getElementById("nombreUsuario").textContent =
-        acceso.usuario;
+         acceso.usuario;
 
     }else{
 
@@ -80,6 +79,23 @@ const enlaces = document.querySelectorAll(".nav-seccion");
 
   });
 
+////// OCULTAR O MOSTRAR OPCION DE ASIGNAR EN NUEVA
+
+    const selectCategoria = document.getElementById("categoria");
+    const contenedorAsignar = document.getElementById("contenedor-asignar");
+    const selectAsignar = document.getElementById("asignar");
+
+   
+    selectCategoria.addEventListener("change", (e) => {
+        if (e.target.value === "trabajo") {
+            contenedorAsignar.classList.remove("d-none");
+            selectAsignar.required = true;
+        } else {
+            contenedorAsignar.classList.add("d-none");
+            selectAsignar.required = false;
+            selectAsignar.value = ""; 
+        }
+    });
 
 
 
