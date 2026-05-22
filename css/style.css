@@ -1,6 +1,24 @@
+html,
 body {
     margin: 0;
     padding: 0;
+    height: 100%;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#app{
+    flex: 1;
+    display: none;
+    flex-direction: column;
+}
+
+main{
+    flex: 1;
 }
 
 h1 {
@@ -129,9 +147,6 @@ h3 {
     color: black;
 }
 
-#app{
-    display: none;
-}
 
 .contenedor-login{
     width: 350px;
@@ -208,3 +223,4 @@ h3 {
 .borde-midia{
     border: 2px solid rgb(95, 7, 238) !important;
 }
+

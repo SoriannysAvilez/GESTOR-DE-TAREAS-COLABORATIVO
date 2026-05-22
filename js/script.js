@@ -30,7 +30,7 @@ function iniciarSesion(){
     
         document.getElementById("login").style.display = "none";
 
-        document.getElementById("app").style.display = "block";
+        document.getElementById("app").style.display = "flex";
 
         document.getElementById("nombreUsuario").textContent =
          acceso.usuario;
