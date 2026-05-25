@@ -1,4 +1,4 @@
-  const usuarios = [
+const usuarios = [
 
         {id: 1, usuario: "Admin", cargo: "Jefe de Proyecto", password: "2468"},
         
@@ -10,11 +10,22 @@
 
         {id: 3, usuario: "Edmer Aguirre", cargo: "Programador A4", password: "clave123"}
 
-    ];
+];
+
+
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+function guardarTareas(){
+
+    localStorage.setItem(
+        "tareas",
+        JSON.stringify(tareas)
+    );
+
+}
 
 
 ///////////////// INICIO Y CIERRE DE SESION //////////////////
-
 function iniciarSesion(){
 
     const usuario = document.getElementById("usuario").value;
@@ -27,21 +38,16 @@ function iniciarSesion(){
 
     if(acceso){
 
-    
         document.getElementById("login").style.display = "none";
-
         document.getElementById("app").style.display = "flex";
-
+        
         document.getElementById("nombreUsuario").textContent =
          acceso.usuario;
 
     }else{
-
         document.getElementById("mensajeError").textContent =
         "Usuario o contraseña incorrectos";
-
     }
-
 }
 
 function cerrarSesion(){
@@ -57,11 +63,9 @@ function cerrarSesion(){
 
     document.getElementById("nombreUsuario").textContent =
     "Login";
-
 }
 
 ///////////////////////MARCAR MENU ACTIVO/////////////////////////////
-
 const enlaces = document.querySelectorAll(".nav-seccion");
 
   // CLICK EN MENU
@@ -79,13 +83,12 @@ const enlaces = document.querySelectorAll(".nav-seccion");
 
   });
 
-////// OCULTAR O MOSTRAR OPCION DE ASIGNAR EN NUEVA
+//////// OCULTAR O MOSTRAR OPCION DE ASIGNAR EN NUEVA TAREA /////////////
 
     const selectCategoria = document.getElementById("categoria");
     const contenedorAsignar = document.getElementById("contenedor-asignar");
     const selectAsignar = document.getElementById("asignar");
 
-   
     selectCategoria.addEventListener("change", (e) => {
         if (e.target.value === "trabajo") {
             contenedorAsignar.classList.remove("d-none");
@@ -96,8 +99,4 @@ const enlaces = document.querySelectorAll(".nav-seccion");
             selectAsignar.value = ""; 
         }
     });
-
-
-
-
 
