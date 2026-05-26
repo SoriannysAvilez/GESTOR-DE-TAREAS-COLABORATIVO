@@ -13,6 +13,14 @@
     ];
 
 
+const loginSection = document.getElementById("login");
+const appSection = document.getElementById("app");
+
+const mensajeError = document.getElementById("mensajeError");
+const nombreUsuarioDOM = document.getElementById("nombreUsuario");
+
+
+
 ///////////////// INICIO Y CIERRE DE SESION //////////////////
 
 function iniciarSesion(){
@@ -86,18 +94,91 @@ const enlaces = document.querySelectorAll(".nav-seccion");
     const selectAsignar = document.getElementById("asignar");
 
    
+  if (selectCategoria) {
     selectCategoria.addEventListener("change", (e) => {
+        // En lógica de negocio, solo se asigna a terceros si es trabajo de equipo
         if (e.target.value === "trabajo") {
             contenedorAsignar.classList.remove("d-none");
             selectAsignar.required = true;
         } else {
             contenedorAsignar.classList.add("d-none");
             selectAsignar.required = false;
-            selectAsignar.value = ""; 
+            selectAsignar.value = ""; // Resetear valor
         }
     });
+}
 
+ let tareas = [];
+const formTarea = document.getElementById("formTarea");
+const listaTareasPersonales = document.getElementById("listaTareasPersonales");
+const listaTareasEquipo = document.getElementById("listaTareasEquipo");
+const listaMiDia = document.getElementById("listaMiDia");
+const fechaHoyDom = document.getElementById("fechaHoy");
 
+const hoy= new Date();
+const fechaFormatoInput = hoy.toISOString().split("T")[0];
+fechaHoyDom.textContent = hoy.toLocaleDateString('es-Es', { weekday: 'long', day: 'numeric', month: 'long' });
 
+function renderizarTareas(){
+    listaTareasPersonales.innerHTML = "";
+    listaTareasEquipo.innerHTML = "";
+    listaMiDia.innerHTML = "";
 
+    tareas.forEach(tarea => {
+        const tarjetaHTML = `
+            <div class="col-12 mb-2">
+                <div class="p-3 bg-dark border border-secondary rounded d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1 text-white">${tarea.nombre}</h5>
+                        <span class="badge bg-primary">${tarea.categoria}</span>
+                        <span class="badge ${tarea.prioridad === 'alta' ? 'bg-danger' : tarea.prioridad === 'media' ? 'bg-warning text-dark' : 'bg-success'}">${tarea.prioridad}</span>
+                    </div>
+                    <span class="text-secondary small">${tarea.fecha}</span>
+                </div>
+            </div>
+        `;
 
+        if (tarea.categoria === "personal") {
+            listaTareasPersonales.innerHTML += tarjetaHTML;
+        } else if (tarea.categoria === "trabajo") {
+            listaTareasEquipo.innerHTML += tarjetaHTML;
+        }
+
+        if (tarea.fecha === fechaFormatoInput) {
+            const tarjetaMiDiaHTML = `
+                <div class="p-2 bg-dark border borde-midia rounded mb-2">
+                    <h6 class="mb-1 text-white fw-bold">${tarea.nombre}</h6>
+                    <small class="text-secondary">${tarea.categoria} - Prioridad: ${tarea.prioridad}</small>
+                </div>
+            `;
+            listaMiDia.innerHTML += tarjetaMiDiaHTML;
+        }
+    });
+}
+
+formTarea.addEventListener("submit", function (e) {
+    e.preventDefault(); 
+
+    const nombre = document.getElementById("nombre").value;
+    const categoria = document.getElementById("categoria").value;
+    const asignar = document.getElementById("asignar").value;
+    const prioridad = document.getElementById("prioridad").value;
+    const fecha = document.getElementById("fechaTarea").value;
+
+    const nuevaTarea = {
+        id: Date.now(),
+        nombre: nombre,
+        categoria: categoria,
+        asignar: asignar,
+        prioridad: prioridad,
+        fecha: fecha,
+        estado: "Pendiente"
+    };
+
+    tareas.push(nuevaTarea);
+    renderizarTareas();
+    formTarea.reset();
+
+    const modal = bootstrap.Modal.getInstance(document.getElementById('nuevaTareaModal'));
+    modal.hide();
+});
