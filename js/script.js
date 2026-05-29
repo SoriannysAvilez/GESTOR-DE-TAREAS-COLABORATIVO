@@ -35,6 +35,9 @@ const diasSemanaContenedor = document.getElementById("diasSemana");
 // Variables Globales
 let tareas = JSON.parse(localStorage.getItem('tareas')) || [];
 
+let usuarioActual = null;
+
+
 function guardarEnStorage() {
     localStorage.setItem('tareas', JSON.stringify(tareas));
 }
@@ -61,22 +64,72 @@ function iniciarSesion() {
     const acceso = usuarios.find(user => user.usuario === userValue && user.password === passValue);
 
     if (acceso) {
-        loginSection.style.display = "none";
-        appSection.style.display = "flex";
-        nombreUsuarioDOM.textContent = acceso.usuario;
-        mensajeError.textContent = ""; 
+
+    usuarioActual = acceso;
+
+    loginSection.style.display = "none";
+    appSection.style.display = "flex";
+
+    nombreUsuarioDOM.textContent = acceso.usuario;
+
+    mensajeError.textContent = "";
+
+    configurarPermisos();
+    renderizarTareas();
+    renderizarCalendario();
+    actualizarProgreso()
+    }
+   else {
+
+    mensajeError.textContent =
+        "Usuario o contraseña incorrectos";
+    }
+}
+
+;
+
+function configurarPermisos() {
+
+    const opcionTrabajo =
+        document.querySelector(
+            '#categoria option[value="trabajo"]'
+        );
+
+    if (usuarioActual.usuario === "Jefe") {
+
+        opcionTrabajo.hidden = false;
+
     } else {
-        mensajeError.textContent = "Usuario o contraseña incorrectos";
+
+        opcionTrabajo.hidden = true;
+
+        if (
+            selectCategoria.value === "trabajo"
+        ) {
+            selectCategoria.value = "personal";
+        }
+
+        contenedorAsignar.classList.add(
+            "d-none"
+        );
     }
 }
 
 function cerrarSesion() {
+
+    usuarioActual = null;
+
     appSection.style.display = "none";
     loginSection.style.display = "block";
     inputUsuario.value = "";
     inputPassword.value = "";
     mensajeError.textContent = "";
     nombreUsuarioDOM.textContent = "USUARIO";
+
+    listaTareasPersonales.innerHTML = "";
+    listaTareasEquipo.innerHTML = "";
+    listaMiDia.innerHTML = "";
+    
 }
 
 // Lógica para marcar menú activo
@@ -91,18 +144,30 @@ enlaces.forEach(enlace => {
 // ==========================================================================
 // 4. LÓGICA DEL FORMULARIO (Mostrar/Ocultar Asignar)
 // ==========================================================================
-if (selectCategoria) {
-    selectCategoria.addEventListener("change", (e) => {
-        if (e.target.value === "trabajo") {
-            contenedorAsignar.classList.remove("d-none");
-            selectAsignar.required = true;
-        } else {
-            contenedorAsignar.classList.add("d-none");
-            selectAsignar.required = false;
-            selectAsignar.value = ""; 
-        }
-    });
-}
+selectCategoria.addEventListener("change", (e) => {
+
+    if (
+        usuarioActual?.usuario === "Jefe" &&
+        e.target.value === "trabajo"
+    ) {
+
+        contenedorAsignar.classList.remove(
+            "d-none"
+        );
+
+        selectAsignar.required = true;
+
+    } else {
+
+        contenedorAsignar.classList.add(
+            "d-none"
+        );
+
+        selectAsignar.required = false;
+
+        selectAsignar.value = "";
+    }
+});
 
 // ==========================================================================
 // 5. RENDERIZADO DE TAREAS Y SUBMIT
@@ -113,6 +178,8 @@ if (selectCategoria) {
 // ==========================================================================
 
 function renderizarTareas() {
+
+    if (!usuarioActual) return;
 
     listaTareasPersonales.innerHTML = "";
     listaTareasEquipo.innerHTML = "";
@@ -182,6 +249,7 @@ function renderizarTareas() {
         
     // ====================== CARD =============================
 
+
         let iconoCategoria = "";
 
             if (tarea.categoria === "personal") {
@@ -206,6 +274,12 @@ function renderizarTareas() {
         const card = document.createElement("div");
 
         card.className = "col-12";
+
+        const esJefe = usuarioActual?.usuario === "Jefe";
+
+        const bloquearTrabajo =
+            tarea.categoria === "trabajo" &&
+                !esJefe;
 
         card.innerHTML = `
 
@@ -287,7 +361,11 @@ function renderizarTareas() {
                             <button
                                 class="btn btn-sm btn-warning"
                                 onclick="abrirEditar(${tarea.id})"
-                                ${esCompletada ? "disabled" : ""}
+                                ${
+                                    esCompletada || bloquearTrabajo
+                                        ? "disabled"
+                                        : ""
+                                }
                             >
                                 <span class="bi bi-pencil-fill"></span>
                             </button>
@@ -299,10 +377,14 @@ function renderizarTareas() {
                                 <span class="bi ${iconoEstado}"></span>
                             </button>
 
-                            <button
+                           <button
                                 class="btn btn-sm bg-rojo"
                                 onclick="eliminarTarea(${tarea.id})"
-                                ${esCompletada ? "disabled" : ""}
+                                ${
+                                    esCompletada || bloquearTrabajo
+                                        ? "disabled"
+                                        : ""
+                                }
                             >
                                 <span class="bi bi-trash-fill text-white"></span>
                             </button>
@@ -319,8 +401,9 @@ function renderizarTareas() {
 
     //=========== TAREAS PERSONALES===============
         if (
-            tarea.categoria === "personal" ||
-            tarea.categoria === "estudio"
+            (tarea.categoria === "personal" ||
+            tarea.categoria === "estudio") &&
+            tarea.creador === usuarioActual.usuario
         ) {
 
             listaTareasPersonales.appendChild(card);
@@ -337,7 +420,19 @@ function renderizarTareas() {
     //============= MI DIA=========================
        
 
-    if (tarea.fecha === fechaHoy) {
+    if (tarea.fecha === fechaHoy &&
+    (
+        (
+            tarea.categoria !== "trabajo" &&
+            tarea.creador === usuarioActual.usuario
+        )
+        ||
+        (
+            tarea.categoria === "trabajo" &&
+            tarea.asignar === usuarioActual.cargo
+        )
+    )
+    ) {
 
     let badgeCategoria = "";
 
@@ -441,11 +536,33 @@ function refrescarTodasLasVistas() {
 
 function cambiarEstado(id) {
 
-    const tarea = tareas.find(t => t.id === id);
+     const tarea = tareas.find(t => t.id === id);
 
     if (!tarea) return;
 
+    const esJefe =
+        usuarioActual.usuario === "Jefe";
+
+    // SOLO EL JEFE O EL USUARIO ASIGNADO
+
+    if (
+        tarea.categoria === "trabajo" &&
+        !esJefe
+    ) {
+
+        if (
+            tarea.asignar !== usuarioActual.cargo
+        ) {
+
+            alert(
+                "Solo puedes actualizar tareas asignadas a ti."
+            );
+
+            return;
+        }
+    }
     // NO MODIFICAR COMPLETADAS
+
     if (tarea.estado === "Completada") {
 
         return;
@@ -455,8 +572,7 @@ function cambiarEstado(id) {
 
         tarea.estado = "En progreso";
 
-    } 
-    else if (tarea.estado === "En progreso") {
+    } else if (tarea.estado === "En progreso") {
 
         tarea.estado = "Completada";
     }
@@ -469,6 +585,19 @@ function eliminarTarea(id) {
     const tarea = tareas.find(t => t.id === id);
 
     if (!tarea) return;
+
+    if (
+        tarea.categoria === "trabajo" &&
+        usuarioActual.usuario !== "Jefe"
+    ) {
+
+        alert(
+            "Solo el jefe puede eliminar tareas de trabajo."
+        );
+
+        return;
+    }
+
 
     if (tarea.estado === "Completada") {
 
@@ -493,11 +622,24 @@ let idTareaEditando = null; // Variable global para saber si estamos creando o e
 
 function abrirEditar(id) {
 
-    const tarea = tareas.find(
+      const tarea = tareas.find(
         t => t.id === id
     );
 
     if (!tarea) return;
+
+    if (
+        tarea.categoria === "trabajo" &&
+        usuarioActual.usuario !== "Jefe"
+    ) {
+
+        alert(
+            "Solo el jefe puede editar tareas de trabajo."
+        );
+
+        return;
+    }
+
 
     // NO EDITAR COMPLETADAS
     if (tarea.estado === "Completada") {
@@ -575,14 +717,33 @@ formTarea.addEventListener("submit", function (e) {
     const categoria =
         document.getElementById("categoria").value;
 
-    const asignar =
-        document.getElementById("asignar").value;
+    let asignar = "";
+        if (usuarioActual.usuario === "Jefe") {
+
+        asignar = document.getElementById("asignar").value;
+    } else {
+    // LOS DEMÁS SE AUTOASIGNAR
+    asignar = usuarioActual.cargo;
+}
 
     const prioridad =
         document.getElementById("prioridad").value;
 
     const fecha =
         document.getElementById("fechaTarea").value;
+
+    
+        if (
+            usuarioActual.usuario !== "Jefe" &&
+            categoria === "trabajo"
+        ) {
+
+            alert(
+                "Solo el jefe puede registrar tareas de trabajo."
+            );
+
+            return;
+        }
 
     // =========================================
     // EDITAR
@@ -616,20 +777,15 @@ formTarea.addEventListener("submit", function (e) {
         const nuevaTarea = {
 
             id: Date.now(),
-
             nombre: nombre,
-
             categoria: categoria,
-
             asignar: asignar,
-
+            creador: usuarioActual.usuario,
             prioridad: prioridad,
-
             fecha: fecha,
-
             estado: "Pendiente"
-        };
-
+    };
+    
         tareas.push(nuevaTarea);
     }
 
@@ -734,6 +890,9 @@ document.getElementById("nextMes").addEventListener("click", () => {
 // 7. LÓGICA DE PROGRESO (ESTADÍSTICAS)
 // ==========================================================================
 function actualizarProgreso() {
+
+    if (!usuarioActual) return;
+
     const totalTareas = tareas.length;
     let pendientes = 0, enProceso = 0, completadas = 0;
 
