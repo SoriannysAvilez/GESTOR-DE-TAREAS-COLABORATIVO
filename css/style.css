@@ -1,4 +1,3 @@
-/* === RESET GENERAL === */
 html,
 body {
     margin: 0;
@@ -6,22 +5,86 @@ body {
     height: 100%;
 }
 
-body {
+body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: black;
 }
 
-/* === LAYOUT GENERAL === */
-#app {
+#app{
     flex: 1;
     display: none;
     flex-direction: column;
 }
 
-main {
+main{
     flex: 1;
+}
+
+footer{
+    margin: 0;
+    padding: 0;
+}
+
+.derechos{
+    margin: 0;
+    padding: 8px 0;
+}
+
+h1 {
+    margin: 0;
+}
+
+.bg-negro {
+    background-color: black;
+}
+
+.bg-azul {
+    background-color:rgb(95, 7, 238);
+}
+
+.bg-marron {
+    background-color: rgb(97, 55, 25);
+}
+
+.text-marron {
+    color: rgb(172, 72, 1);
+}
+
+.bg-rojo{
+    background-color: rgb(167, 0, 0);
+}
+
+.texto-rojo {
+    color: rgb(167, 0, 0);
+}
+
+.texto-amarillo{
+    color: rgb(240, 172, 47);;
+}
+
+.bg-amarillo {
+    background-color: rgb(240, 172, 47);
+}
+
+.bg-verde {
+    background-color: rgb(16, 189, 30);
+}
+
+.texto-verde{
+    color:rgb(16, 189, 30); 
+}
+.texto-azul {
+    color: rgb(95, 7, 238);
+}
+
+.navegacion-principal a {
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.navegacion-principal a:hover {
+    color:rgb(95, 7, 238) !important;
 }
 
 aside {
@@ -30,140 +93,76 @@ aside {
     height: 100vh;
 }
 
-/* === COLORES GENERALES === */
-.bg-negro {
-    background-color: black;
+.imagen-logo img {
+    width: 60px;
+    height: 50px;
+}
+
+.imagen-logo {
+    margin: 0;
+    padding: 0;
+}
+
+.text-violeta {
+    color: rgb(95, 7, 238);
+}
+
+.nav-seccion{
+    position: relative;
+    transition: .3s;
+}
+
+#buscadorTareas::placeholder{
+    color: white;
+    opacity: 0.7;
+}
+
+
+/* TEXTO ACTIVO */
+.nav-link.activo{
+    color: rgb(95, 7, 238) !important;
+}
+
+/* LINEA INFERIOR */
+.nav-link.activo::after{
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgb(95, 7, 238);
+
+    border-radius: 20px;
 }
 
 .bg-fondo {
     background-color: rgb(15, 15, 19);
 }
 
-.bg-azul {
-    background-color: rgb(95, 7, 238);
+.border-aside {
+    border-right: 1px solid rgba(177, 175, 175, 0.15) !important;
 }
-
-#hoy-dia,
-.bg-azul,
-.text-violeta,
-.texto-azul,
-.derechos {
-    color: rgb(95, 7, 238);
+.border-inferior {
+    border-bottom: 1px solid rgba(177, 175, 175, 0.4) !important; 
 }
 
 .text-span {
     color: whitesmoke;
 }
 
-.text-Categoria {
-    color: rgb(102, 44, 2);
-}
-
-
-/* ==== TIPOGRAFÍA ==== */
-h1 {
-    margin: 0;
-}
-
-h2,
-h3,
-.derechos {
-    font-family: 'Arial', Helvetica, sans-serif;
-}
-
-/* === LOGO ==== */
-.imagen-logo {
-    margin: 0;
-    padding: 0;
-}
-
-.imagen-logo img {
-    width: 60px;
-    height: 50px;
-}
-
-/* === NAVEGACIÓN ==== */
-
-.navegacion-principal a,
-.nav-seccion {
-    transition: .3s;
-    cursor: pointer;
-}
-
-.navegacion-principal a:hover,
-.nav-link.activo {
-    color: rgb(95, 7, 238) !important;
-}
-
-/* Línea inferior del enlace activo */
-.nav-link.activo::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -5px;
-    width: 100%;
-    height: 3px;
-    background: rgb(95, 7, 238);
-    border-radius: 20px;
-}
-
-.nav-seccion {
-    position: relative;
-}
-
-/* ==== BORDES Y SOMBRAS ==== */
-
-.border-aside {
-    border-right: 1px solid rgba(177, 175, 175, 0.15) !important;
-}
-
-.border-inferior {
-    border-bottom: 1px solid rgba(177, 175, 175, 0.4) !important;
-}
-
-.borde-midia {
-    border: 2px solid rgb(95, 7, 238) !important;
-}
-
-/* Contenedores principales */
-#filtros,
-#miDia,
-.row.bg-negro > .col-6 {
-    padding: 20px;
-    border-radius: 25px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.35);
-}
-
-/* ==== FILA PRINCIPAL === */
-.row.bg-negro {
-    display: flex !important;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-/* === RESPONSIVE COLUMNAS ==== */
-@media (min-width: 768px) {
-
-    #filtros,
-    #miDia {
-        flex: 0 0 calc(25% - 14px) !important;
-        width: calc(25% - 14px) !important;
-    }
-
-    .row.bg-negro > .col-6 {
-        flex: 0 0 calc(50% - 12px) !important;
-        width: calc(50% - 12px) !important;
-    }
-}
-
-/* === CHECKBOX PERSONALIZADO === */
 input[type="checkbox"] {
     appearance: none;
     width: 18px;
     height: 18px;
     border: 2px solid rgb(172, 168, 168);
-    border-radius: 4px;
     background: transparent;
+    border-radius: 4px;
     margin-right: 8px;
     cursor: pointer;
 }
@@ -172,31 +171,48 @@ input[type="checkbox"]:checked {
     background-color: #4f6cff;
 }
 
-/* === LOGIN ==== */
-.contenedor-login {
-    width: 350px;
-    margin: 120px auto;
-    padding: 30px;
-    border-radius: 20px;
-    background: #1e1e1e;
+.text-Categoria {
+color: rgb(102, 44, 2);
 }
 
-/* === MODAL ==== */
+h2,
+h3 {
+    font-family: 'Arial', Helvetica, sans-serif;
+}
+
+.derechos {
+   color:  rgb(95, 7, 238);
+   font-family: 'Arial', Helvetica, sans-serif;
+}
+
 .modal-fondo {
-    background: rgb(155, 155, 156);
+    background:rgb(155, 155, 156)
 }
 
 .texto {
     color: black;
 }
 
-/* === MI DÍA ==== */
-#miDia {
-    min-height: 100vh;
+.tarea-completada{
+    text-decoration: line-through;
+    opacity: 0.7;
 }
 
-/* Tarjetas */
-.tarjeta-miDia {
+.contenedor-login{
+    width: 350px;
+    margin: 120px auto;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+#miDia{
+    min-height: 100vh;
+    font-family: 'Arial', Helvetica, sans-serif;
+}
+
+/* TARJETAS */
+.tarjeta-miDia{
     background: rgb(20,20,26);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 18px;
@@ -204,9 +220,72 @@ input[type="checkbox"]:checked {
     transition: .3s;
 }
 
-.tarjeta-miDia:hover {
+.tarjeta-miDia:hover{
     transform: translateY(-3px);
     border-color: rgb(95, 7, 238);
     box-shadow: 0 0 10px rgba(95, 7, 238, 0.3);
 }
+
+/* FECHA */
+#hoy-dia{
+    color: rgb(95, 7, 238);
+}
+
+#filtros,
+#miDia,
+.col-6{
+    box-shadow: 0 0 15px rgba(0,0,0,0.35);
+    font-family: 'Arial', Helvetica, sans-serif;
+}
+
+#planeado,
+#progreso {
+    font-family: 'Arial', Helvetica, sans-serif;
+}
+
+#filtros,
+#miDia,
+.row.bg-negro > .col-6 {
+    padding: 20px;
+    border-radius: 25px;
+}
+
+/* 1. Modificamos la fila contenedora para que use Flexbox con separación */
+.row.bg-negro {
+    display: flex !important;
+    justify-content: space-between;
+    gap: 20px; /* Este es el espacio negro que se verá entre tus contenedores */
+}
+
+/* 2. Reajustamos los anchos exactos calculando el espacio del gap */
+@media (min-width: 768px) {
+    #filtros {
+        flex: 0 0 calc(25% - 14px) !important;
+        width: calc(25% - 14px) !important;
+    }
+    
+    /* Apuntamos a la columna del centro (tu col-6) */
+    .row.bg-negro > .col-6 {
+        flex: 0 0 calc(50% - 12px) !important;
+        width: calc(50% - 12px) !important;
+        padding: 20px; /* Aprovechamos para darle el padding interno que le faltaba */
+    }
+
+    #miDia {
+        flex: 0 0 calc(25% - 14px) !important;
+        width: calc(25% - 14px) !important;
+    }
+}
+
+.borde-midia{
+    border: 2px solid rgb(95, 7, 238) !important;
+}
+
+
+#login{
+    position: relative;
+    z-index: 2;
+    font-family: 'Arial', Helvetica, sans-serif;
+}
+
 

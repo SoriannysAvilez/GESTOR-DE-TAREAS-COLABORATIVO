@@ -10,16 +10,17 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body class="bg-dark d-flex flex-column min-vh-100">
-
+<body class="bg-negro d-flex flex-column min-vh-100">
+    
     <div id="login" class="contenedor-login">
-        <h2 class="text-center text-white mb-4">INICIAR SESIÓN</h2>
+        <h2 class="text-center texto-azul mb-4 fw-bold">TO-DO  PRO</h2>
 
+        <label class="text-white">Usuario:</label>
         <input type="text" id="usuario" class="form-control mb-3" placeholder="Usuario">
-
+        <label class="text-white">Contraseña:</label>
         <input type="password" id="password" class="form-control mb-3" placeholder="Contraseña">
 
-        <button class="btn bg-azul text-white w-100 fw-bold" onclick="iniciarSesion()">Ingresar</button>
+        <button id="botonIngresar" class="btn bg-azul text-white w-100 fw-bold" onclick="iniciarSesion()">Ingresar</button>
 
         <p id="mensajeError" class="text-danger mt-3 text-center"></p>
     </div>
@@ -43,6 +44,7 @@
                 <a href="#" class="nav-link nav-seccion text-white" data-bs-target="#seccionesCarousel" data-bs-slide-to="2">PROGRESO</a>
             </nav>
 
+
             <div class="usuario text-white d-flex align-items-center gap-2">
                 <button class="btn text-white dropdown-toggle d-flex align-items-center gap-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <span class="bi bi-person-circle fs-5 text-violeta"></span>
@@ -65,7 +67,7 @@
                 <div class="carousel-inner">
 
                     <div class="carousel-item active">
-                        <div class="row gx-5 bg-secondary px-3 mx-2 my-3 mt-4">
+                        <div class="row gx-5 bg-negro px-3 mx-2 my-3 mt-4">
                             
                             <aside id="filtros" class="col-3 bg-fondo rounded-4 text-white p-3 border-aside">
                                 <div class="mb-4">
@@ -94,17 +96,17 @@
                                 <h5 class="text-violeta text-center">FILTRAR POR ESTADO</h5>
                                 <label class="estado-item d-block mx-3 mt-2">
                                     <input type="checkbox" value="Pendiente">
-                                    <span class="bi bi-record-fill text-danger fs-6"></span>
+                                    <span class="bi bi-record-fill texto-rojo fs-6"></span>
                                     <span>Pendiente</span>
                                 </label>
                                 <label class="estado-item d-block mx-3 mt-2">
                                     <input type="checkbox" value="En progreso">
-                                    <span class="bi bi-record2 text-warning fs-6"></span>
+                                    <span class="bi bi-record2 texto-amarillo fs-6"></span>
                                     <span>En progreso</span>
                                 </label>
                                 <label class="estado-item d-block mx-3 mt-2">
                                     <input type="checkbox" value="Completada">
-                                    <span class="bi bi-check-circle-fill text-success fs-6"></span>
+                                    <span class="bi bi-check-circle-fill texto-verde fs-6"></span>
                                     <span>Completada</span>
                                 </label>
                             </aside>
@@ -121,23 +123,15 @@
                                         <div>
                                             <div class="subtitulo-tarea d-flex gap-3 fs-4">
                                                 <i class="bi bi-person-fill"></i>
-                                                <h3 class="text-white fs-4 mb-2"> Tareas Personales</h3>
+                                                <h3 class="texto-azul fs-4 mb-2"> Tareas Personales</h3>
                                             </div>
                                             <div id="listaTareasPersonales" class="row g-3"></div>
-                                        </div>
-
-                                         <div>
-                                            <div class="subtitulo-tarea d-flex gap-3 fs-4">
-                                                <i class="bi bi-journal-bookmark-fill"></i>
-                                                <h3 class="text-white fs-4 mb-2"> Tareas de Estudio </h3>
-                                            </div>
-                                            <div id="listaTareasEstudio" class="row g-3"></div>
                                         </div>
 
                                         <div>
                                             <div class="subtitulo-tarea d-flex gap-3 fs-4">
                                                 <i class="bi bi-people-fill"></i>
-                                                <h3 class="text-white fs-4 mb-2"> Tareas de Equipo </h3>
+                                                <h3 class="texto-azul fs-4 mb-2"> Tareas de Equipo </h3>
                                             </div>
                                             <div id="listaTareasEquipo" class="row g-3"></div>
                                         </div>
@@ -165,17 +159,25 @@
 
                     <div class="carousel-item">
                         <section id="planeado" class="container py-4 text-light bg-fondo rounded-4 my-3 p-4 border-aside" style="max-width: 1000px; margin: 0 auto;">
-                            <h2 class="text-center mb-4 fs-4"> CALENDARIO DE TAREAS</h2>
-                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
-                                <button id="prevMes" class="btn btn-sm mb-2 fs-3 text-white">◀</button>
-
-                                <h4 id="tituloMes" class="mb-2 flex-grow-1 text-center text-light"></h4>
-                                
-                                <button id="nextMes" class="btn btn-sm mb-2 fs-3 text-white">▶</button>
+                            <h2 class="text-center mb-4 fs-4 text-white"> CALENDARIO DE TAREAS</h2>
+                            <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap bg-white">
+                                <button id="prevMes" class="btn btn-sm mb-2 fs-3 texto-rojo">◀</button>
+                                <h4 id="tituloMes" class="mb-2 flex-grow-1 text-center texto-rojo fw-bold"></h4>
+                                <button id="nextMes" class="btn btn-sm mb-2 fs-3 texto-rojo">▶</button>
                             </div>
-                            <div id="diasSemana" class="row row-cols-7 g-1 text-center fw-bold text-dark bg-light"></div>
-
+                            <div id="diasSemana" class="row row-cols-7 g-1 text-center fw-bold text-white bg-rojo"></div>
                             <div id="calendarioGrid" class="text-center text-dark p-2"></div>
+
+                            <div class="colores d-flex align-items-center gap-3">
+                                <div class="disponibles">
+                                    <span>Disponible: </span>
+                                    <span class="bi bi-check-circle-fill texto-verde"></span>
+                                </div>
+                                <div class="ocupado">
+                                    <span>Ocupado: </span>
+                                    <span class="bi bi-x-circle-fill texto-rojo"></span>
+                                </div>
+                            </div>
                         </section>
                     </div>
 
@@ -183,7 +185,7 @@
                         <section id="progreso" class="container py-4 text-white bg-fondo rounded-4 my-3 p-4 border-aside" style="max-width: 1000px; margin: 0 auto;">
                             <div class="tituloProceso position-relative d-flex align-items-center mb-4 py-3 border-bottom border-inferior">
                                 <span class="bi bi-reception-4 text-light fs-4"></span>
-                                <h2 class="position-absolute start-50 translate-middle-x fs-4 text-white mt-4 mb-4 py-4">PROGRESO</h2>
+                                <h2 class="position-absolute start-50 translate-middle-x fs-4 texto-azul mt-4 mb-4 py-4">PROGRESO</h2>
                             </div>
                         
                             <div class="d-flex justify-content-between gap-3 w-100">
@@ -253,10 +255,8 @@
                                 <label for="asignar" class="form-label">Asignar a:</label>
                                 <select id="asignar" class="form-select" required>
                                     <option value="">-- Selecciona --</option>
-                                    <option value="programadorA1">Programador A1</option>
-                                    <option value="programadorA2">Programador A2</option>
-                                    <option value="programadorA3">Programador A3</option>
-                                    <option value="programadorA4">Programador A4</option>
+                                    <option value="Programador A1">Programador A1</option>
+                                    <option value="Programador A2">Programador A2</option>
                                 </select>
                             </div>
                             <div class="mb-3">
@@ -282,8 +282,10 @@
         </div>
 
         <footer>
-            <div class="derechos fs-6 bg text-center">
-                <p>© 2026 GESTOR DE TAREAS COLABORATIVO - Todos los derechos reservados</p>
+            <div class="derechos text-center bg-fondo py-1">
+                <p class="m-0 small">
+                    © 2026 TO DO PRO - Todos los derechos reservados
+                </p>
             </div>
         </footer>
     </div>
