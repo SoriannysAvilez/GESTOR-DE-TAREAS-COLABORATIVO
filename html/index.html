@@ -19,7 +19,7 @@
 
         <input type="password" id="password" class="form-control mb-3" placeholder="Contraseña">
 
-        <button class="btn bg-azul text-white w-100" onclick="iniciarSesion()">Ingresar</button>
+        <button class="btn bg-azul text-white w-100 fw-bold" onclick="iniciarSesion()">Ingresar</button>
 
         <p id="mensajeError" class="text-danger mt-3 text-center"></p>
     </div>
@@ -65,9 +65,15 @@
                 <div class="carousel-inner">
 
                     <div class="carousel-item active">
-                        <div class="row gx-5 bg-negro px-3 mx-2 my-3 mt-4">
+                        <div class="row gx-5 bg-secondary px-3 mx-2 my-3 mt-4">
                             
                             <aside id="filtros" class="col-3 bg-fondo rounded-4 text-white p-3 border-aside">
+                                <div class="mb-4">
+                                   <div class="input-group">
+                                     <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                                     <input type="text" id="buscadorTareas" class="form-control bg-dark text-white border-secondary" placeholder="Buscar tarea...">
+                                    </div>
+                                </div>
                                 <h5 class="text-violeta fs-5 text-center">FILTRAR POR CATEGORIA</h5>
                                 <label class="categoria-item d-block mx-3 mt-2">
                                     <input type="checkbox" value="Trabajo">
@@ -114,15 +120,23 @@
                                     <div class="contenerdorTareasGeneral d-flex flex-column gap-5 p-3">
                                         <div>
                                             <div class="subtitulo-tarea d-flex gap-3 fs-4">
-                                                <span class="bi bi-person-fill text-violeta fs-4 mb-3"></span>
+                                                <i class="bi bi-person-fill"></i>
                                                 <h3 class="text-white fs-4 mb-2"> Tareas Personales</h3>
                                             </div>
                                             <div id="listaTareasPersonales" class="row g-3"></div>
                                         </div>
-                                        
+
+                                         <div>
+                                            <div class="subtitulo-tarea d-flex gap-3 fs-4">
+                                                <i class="bi bi-journal-bookmark-fill"></i>
+                                                <h3 class="text-white fs-4 mb-2"> Tareas de Estudio </h3>
+                                            </div>
+                                            <div id="listaTareasEstudio" class="row g-3"></div>
+                                        </div>
+
                                         <div>
                                             <div class="subtitulo-tarea d-flex gap-3 fs-4">
-                                                <span class="bi bi-people-fill text-violeta fs-4 mb-3"></span>
+                                                <i class="bi bi-people-fill"></i>
                                                 <h3 class="text-white fs-4 mb-2"> Tareas de Equipo </h3>
                                             </div>
                                             <div id="listaTareasEquipo" class="row g-3"></div>
